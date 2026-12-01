@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro & Operators — C / C++ Notes</title>
+<meta name="description" content="UIU CSE 1112 Intro and Operator problem sheets solved and explained line by line.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><text x='16' y='21' font-size='12' text-anchor='middle' fill='white' font-family='monospace' font-weight='700'>C++</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=14">
+</head>
+<body>
+<div class="wrap layout">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <nav class="subnav"><a href="class.html">Overview</a><a href="class-basics.html" class="on">Intro & Operators</a><a href="class-conditions.html">Conditions</a><a href="class-loops.html">Loops</a><a href="class-patterns.html">Nested loops & patterns</a><a href="class-arrays.html">Arrays (1D & 2D)</a></nav>
+    <span class="badge">Class sheets · 01 Intro + 02 Operators</span>
+    <h1>Intro &amp; Operators</h1>
+    <p class="lead">The first two sheets: printing, types, input, constants, formatting and every kind of operator, <b>grouped by what they teach</b> rather than by question number.</p>
+    <h2 id="tips"><span class="secnum">★</span>Tricks & tips for this sheet</h2>
+    <table class="tbl"><tr><th>type</th><th>printf</th><th>scanf</th><th>note</th></tr><tr><td>int / short / long / long long</td><td><code>%d %hd %ld %lld</code></td><td>same</td><td><b>long is 4 bytes on Windows, 8 on Linux/Mac</b></td></tr><tr><td>unsigned …</td><td><code>%u %hu %lu %llu</code></td><td>same</td><td>0 … 2ᵇ−1, and −1 wraps to the maximum</td></tr><tr><td>float / double / long double</td><td><code>%f %f %Lf</code> (or <code>%e %g</code>)</td><td><code>%f %lf %Lf</code></td><td>scanf needs <code>%lf</code> for double, printf doesn’t</td></tr><tr><td>char</td><td><code>%c</code> (or <code>%d</code> for its code)</td><td><code>" %c"</code></td><td>the space skips the leftover newline</td></tr><tr><td>skip an input</td><td>—</td><td><code>%*d</code></td><td>reads and discards</td></tr><tr><td>a literal %</td><td><code>%%</code></td><td>—</td><td></td></tr></table>
+    <div class="callout idea"><div class="callout-title">Integer division and %</div><code>7/2 = 3</code>, <code>−7/2 = −3</code> (rounds towards zero), and <code>a % b</code> has the <b>sign of a</b>. Need a decimal answer? Make one operand a double: <code>7.0/2</code> or <code>(double)a/b</code>.</div>
+    <div class="callout idea"><div class="callout-title">Precedence in one line</div><code>! ++ -- (cast)</code> → <code>* / %</code> → <code>+ -</code> → <code>&lt; &lt;= &gt; &gt;=</code> → <code>== !=</code> → <code>&amp;&amp;</code> → <code>||</code> → <code>?:</code> → <code>= += …</code>. When in doubt, add brackets.</div>
+    <div class="callout trap"><div class="callout-title">Classic mistakes on these sheets</div><ul><li>Missing <code>&amp;</code> in scanf.</li><li><code>%d</code> used for a float.</li><li><code>9/5</code> is 1.</li><li><code>x++</code> and <code>++x</code> on the same variable inside one printf (undefined behaviour).</li><li>The <code>-77.9</code> rounding signs.</li></ul></div>
+    <div class="callout tip"><div class="callout-title">Turbo C leftovers</div>Some handouts use <code>void main()</code>, <code>#include &lt;conio.h&gt;</code>, <code>clrscr()</code>, <code>getch()</code> and <code>gotoxy()</code>. Those are old Turbo C / Windows-only and won’t compile with gcc. Use <code>int main()</code> and leave them out.</div>
+    <section><h2 id="cb-A" data-short="A · Output & escapes"><span class="secnum">A</span>Output and escape sequences</h2>
+      <p class="muted">printf, \n, \t, \", \\ and %%.</p>
+      <div class="plist" data-group="cb:A" data-prefix="A"></div></section>
+    <section><h2 id="cb-B" data-short="B · Variables & types"><span class="secnum">B</span>Variables and data types</h2>
+      <p class="muted">Declaring, initialising, and the length modifiers of every type.</p>
+      <div class="plist" data-group="cb:B" data-prefix="B"></div></section>
+    <section><h2 id="cb-C" data-short="C · Input with scanf"><span class="secnum">C</span>Reading input with scanf</h2>
+      <p class="muted">Addresses, " %c", and skipping values with %*d.</p>
+      <div class="plist" data-group="cb:C" data-prefix="C"></div></section>
+    <section><h2 id="cb-D" data-short="D · Constants & scope"><span class="secnum">D</span>Constants and scope</h2>
+      <p class="muted">const vs #define, and global vs local shadowing.</p>
+      <div class="plist" data-group="cb:D" data-prefix="D"></div></section>
+    <section><h2 id="cb-E" data-short="E · printf formatting"><span class="secnum">E</span>printf formatting and sizeof</h2>
+      <p class="muted">Width, precision, scientific notation, sizes in bytes.</p>
+      <div class="plist" data-group="cb:E" data-prefix="E"></div></section>
+    <section><h2 id="cb-F" data-short="F · Arithmetic"><span class="secnum">F</span>Arithmetic, division, modulo, precedence</h2>
+      <p class="muted">Integer division, the sign of %, and the order of evaluation.</p>
+      <div class="plist" data-group="cb:F" data-prefix="F"></div></section>
+    <section><h2 id="cb-G" data-short="G · ++ / compound"><span class="secnum">G</span>Increment, decrement and compound assignment</h2>
+      <p class="muted">Prefix vs postfix, +=, −=, *=, /=.</p>
+      <div class="plist" data-group="cb:G" data-prefix="G"></div></section>
+    <section><h2 id="cb-H" data-short="H · Conversions"><span class="secnum">H</span>Type conversion and rounding</h2>
+      <p class="muted">Implicit conversion, casts, ceil / floor / fabs.</p>
+      <div class="plist" data-group="cb:H" data-prefix="H"></div></section>
+    <section><h2 id="cb-I" data-short="I · Formulas"><span class="secnum">I</span>Formulas with math</h2>
+      <p class="muted">Turning maths into C: powers, roots, trigonometry in degrees.</p>
+      <div class="plist" data-group="cb:I" data-prefix="I"></div></section>
+    <section><h2 id="cb-J" data-short="J · Logic"><span class="secnum">J</span>Relational and logical operators</h2>
+      <p class="muted">Expressions that are 1 or 0, ?:, &&/|| precedence, short-circuit.</p>
+      <div class="plist" data-group="cb:J" data-prefix="J"></div></section>
+    <section><h2 id="cb-K" data-short="K · Extra practice"><span class="secnum">K</span>Extra practice (not on the sheet)</h2>
+      <p class="muted">More problems using the same tools.</p>
+      <div class="plist" data-group="cb:K" data-prefix="K"></div></section>
+
+  </main>
+</div>
+<script src="assets/js/cinterp.js?v=14"></script>
+<script src="assets/js/site.js?v=14"></script>
+<script src="assets/js/viz.js?v=14"></script>
+<script src="assets/data/class-basics.js?v=14"></script>
+</body>
+</html>

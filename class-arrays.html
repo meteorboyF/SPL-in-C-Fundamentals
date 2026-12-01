@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrays (1D & 2D) — C / C++ Notes</title>
+<meta name="description" content="UIU CSE 1112 1D and multi-dimensional array sheets solved with an array visualiser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><text x='16' y='21' font-size='12' text-anchor='middle' fill='white' font-family='monospace' font-weight='700'>C++</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=14">
+</head>
+<body>
+<div class="wrap layout">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <nav class="subnav"><a href="class.html">Overview</a><a href="class-basics.html">Intro & Operators</a><a href="class-conditions.html">Conditions</a><a href="class-loops.html">Loops</a><a href="class-patterns.html">Nested loops & patterns</a><a href="class-arrays.html" class="on">Arrays (1D & 2D)</a></nav>
+    <span class="badge">Class sheets · 1D + Multi-dimensional arrays</span>
+    <h1>Arrays (1D &amp; 2D)</h1>
+    <p class="lead">Both array sheets (16 + 15 problems) grouped by technique. The <b>Arrays</b> tab draws every array with index pointers, read/write highlights and a 2D crosshair. For LeetCode-style array problems, see the main <a href="arrays.html">Arrays</a> page.</p>
+    <h2 id="tips"><span class="secnum">★</span>Tricks & tips for this sheet</h2>
+    <div class="callout tip"><div class="callout-title">Input format</div>The sheets write <code>78132643</code> for eight one-digit numbers. Type them with spaces (<code>8 7 8 1 3 2 6 4 3</code>), because <code>%d</code> reads whole numbers, not single digits.</div>
+    <div class="callout idea"><div class="callout-title">Value or index?</div>“Sum of even <b>integers</b>” tests <code>a[i] % 2</code>. “Sum of even-<b>indexed</b> integers” tests <code>i</code> (or uses <code>i += 2</code>). Read the question twice.</div>
+    <div class="callout idea"><div class="callout-title">Track the position, not just the value</div>For max/min, keep the <b>index</b> of the best element: the value is always <code>a[best]</code>. Start at index 0, never with a guess like 0.</div>
+    <div class="callout idea"><div class="callout-title">Set operations = one helper idea</div>Intersection, union and difference all ask “is x somewhere in the other array?”: an inner loop with a flag. Keep it, print it, or skip it.</div>
+    <div class="callout idea"><div class="callout-title">2D: masks and positions</div>For “sum of the boxed cells”, visit every cell <b>once</b> and OR together the conditions for each line (row, column, diagonal: <code>i == j</code>, <code>i + j == n−1</code>). Each cell is then counted exactly once. Position p in row-major order is cell <code>(p / n, p % n)</code>.</div>
+    <div class="callout trap"><div class="callout-title">Traps</div><ul><li>Index n is out of bounds (the last index is n − 1).</li><li>Reversing all the way round (swap only up to the middle).</li><li>Forgetting to swap the sizes when swapping arrays.</li><li>Comparing against cells you have already overwritten (keep a copy).</li></ul></div>
+    <section><h2 id="ca-A" data-short="A · Traverse"><span class="secnum">A</span>Traverse and accumulate (1D)</h2>
+      <p class="muted">Reverse printing, sums, filtering by value or by index.</p>
+      <div class="plist" data-group="ca:A" data-prefix="A"></div></section>
+    <section><h2 id="ca-B" data-short="B · Search & extremes"><span class="secnum">B</span>Search, extremes and counting</h2>
+      <p class="muted">Max/min with positions, all occurrences, vowels.</p>
+      <div class="plist" data-group="ca:B" data-prefix="B"></div></section>
+    <section><h2 id="ca-C" data-short="C · Copy/reverse/swap"><span class="secnum">C</span>Copy, reverse and swap</h2>
+      <p class="muted">Two pointers, mirror indices, swapping whole arrays.</p>
+      <div class="plist" data-group="ca:C" data-prefix="C"></div></section>
+    <section><h2 id="ca-D" data-short="D · Modify"><span class="secnum">D</span>Modify in place</h2>
+      <p class="muted">Write back into the same slot.</p>
+      <div class="plist" data-group="ca:D" data-prefix="D"></div></section>
+    <section><h2 id="ca-E" data-short="E · Sorting"><span class="secnum">E</span>Sorting</h2>
+      <p class="muted">Bubble sort with an early exit.</p>
+      <div class="plist" data-group="ca:E" data-prefix="E"></div></section>
+    <section><h2 id="ca-F" data-short="F · Set operations"><span class="secnum">F</span>Set operations</h2>
+      <p class="muted">Removing duplicates, intersection, union, difference.</p>
+      <div class="plist" data-group="ca:F" data-prefix="F"></div></section>
+    <section><h2 id="ca-G" data-short="G · 2D input/output"><span class="secnum">G</span>2D input and output</h2>
+      <p class="muted">Filling and printing matrices, row-wise vs column-wise, identity.</p>
+      <div class="plist" data-group="ca:G" data-prefix="G"></div></section>
+    <section><h2 id="ca-H" data-short="H · Matrix arithmetic"><span class="secnum">H</span>Matrix arithmetic</h2>
+      <p class="muted">Addition, multiplication (three loops), determinant.</p>
+      <div class="plist" data-group="ca:H" data-prefix="H"></div></section>
+    <section><h2 id="ca-I" data-short="I · Diagonals & masks"><span class="secnum">I</span>Diagonals and position masks</h2>
+      <p class="muted">Single-loop diagonals, then “sum the boxed cells” with OR conditions.</p>
+      <div class="plist" data-group="ca:I" data-prefix="I"></div></section>
+    <section><h2 id="ca-J" data-short="J · Transform & check"><span class="secnum">J</span>Transform, search and check</h2>
+      <p class="muted">Max location, column mirroring, symmetry, duplicates.</p>
+      <div class="plist" data-group="ca:J" data-prefix="J"></div></section>
+    <section><h2 id="ca-K" data-short="K · Extra practice"><span class="secnum">K</span>Extra practice (not on the sheet)</h2>
+      <p class="muted">Frequencies, rotation, merging, selection sort, binary search, transpose.</p>
+      <div class="plist" data-group="ca:K" data-prefix="K"></div></section>
+
+  </main>
+</div>
+<script src="assets/js/cinterp.js?v=14"></script>
+<script src="assets/js/site.js?v=14"></script>
+<script src="assets/js/viz.js?v=14"></script>
+<script src="assets/data/class-arrays.js?v=14"></script>
+</body>
+</html>

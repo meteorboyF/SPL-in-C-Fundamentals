@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nested loops & patterns — C / C++ Notes</title>
+<meta name="description" content="UIU CSE 1112 Nested loop sheet and pattern handouts solved with a pattern-grid visualiser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><text x='16' y='21' font-size='12' text-anchor='middle' fill='white' font-family='monospace' font-weight='700'>C++</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=14">
+</head>
+<body>
+<div class="wrap layout">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <nav class="subnav"><a href="class.html">Overview</a><a href="class-basics.html">Intro & Operators</a><a href="class-conditions.html">Conditions</a><a href="class-loops.html">Loops</a><a href="class-patterns.html" class="on">Nested loops & patterns</a><a href="class-arrays.html">Arrays (1D & 2D)</a></nav>
+    <span class="badge">Class sheets · 06 Nested loop + pattern handouts</span>
+    <h1>Nested loops &amp; patterns</h1>
+    <p class="lead">All 18 nested-loop patterns plus the new patterns from your three handouts, grouped by method. For 50 more patterns, see the main <a href="patterns.html">Patterns</a> page.</p>
+    <h2 id="tips"><span class="secnum">★</span>Tricks & tips for this sheet</h2>
+    <div class="callout tip"><div class="callout-title">Read the sheet’s “_” as a space</div>The nested-loop sheet draws spaces as underscores so you can count them. The programs here print real spaces, and the <b>Pattern grid</b> tab shows them as grey dots.</div>
+    <div class="callout idea"><div class="callout-title">Three methods solve everything</div><b>Count method</b> (spaces, then items: triangles, pyramids). <b>Grid method</b> (visit every cell, <code>if</code> on its row/column: Z, X, H, ladders, $-diamond). <b>Mirror method</b> (distance from the middle with <code>abs()</code>: diamonds). The full guide is on the main <a href="patterns.html#method">Patterns page</a>.</div>
+    <div class="callout idea"><div class="callout-title">Make the table first</div>For each row write down: how many spaces, how many items, the first value, the last value. Every formula comes from that table. The <b>Row analysis</b> tab builds it for you.</div>
+    <div class="callout trap"><div class="callout-title">Traps</div><ul><li>Mixing 1-based and 0-based rows.</li><li><code>&lt;</code> vs <code>&lt;=</code>.</li><li>A newline inside the inner loop.</li><li>Printing nothing for “empty” cells in grid shapes (print a space).</li><li>Turbo C <code>gotoxy</code>/<code>clrscr</code> from the handouts.</li></ul></div>
+    <section><h2 id="cn-A" data-short="A · Square blocks"><span class="secnum">A</span>Square blocks</h2>
+      <p class="muted">Every row the same length. The value depends on the column, the row, or both.</p>
+      <div class="plist" data-group="cn:A" data-prefix="A"></div></section>
+    <section><h2 id="cn-B" data-short="B · Left triangles"><span class="secnum">B</span>Left-aligned triangles</h2>
+      <p class="muted">The inner limit depends on the row.</p>
+      <div class="plist" data-group="cn:B" data-prefix="B"></div></section>
+    <section><h2 id="cn-C" data-short="C · Right-aligned"><span class="secnum">C</span>Right-aligned triangles</h2>
+      <p class="muted">Spaces, then items.</p>
+      <div class="plist" data-group="cn:C" data-prefix="C"></div></section>
+    <section><h2 id="cn-D" data-short="D · Pyramids & diamonds"><span class="secnum">D</span>Pyramids, diamonds and the number mountain</h2>
+      <p class="muted">Odd widths and distance from the middle.</p>
+      <div class="plist" data-group="cn:D" data-prefix="D"></div></section>
+    <section><h2 id="cn-E" data-short="E · Grid shapes"><span class="secnum">E</span>Grid-condition shapes</h2>
+      <p class="muted">One if per cell: letters, ladders, the $-diamond.</p>
+      <div class="plist" data-group="cn:E" data-prefix="E"></div></section>
+    <section><h2 id="cn-F" data-short="F · From the handouts"><span class="secnum">F</span>From your pattern handouts</h2>
+      <p class="muted">The patterns from “Note for Patterns”, “Pattern Coding Series” and “pattern-printing-in-c” that are not on the main Patterns page.</p>
+      <div class="plist" data-group="cn:F" data-prefix="F"></div></section>
+
+  </main>
+</div>
+<script src="assets/js/cinterp.js?v=14"></script>
+<script src="assets/js/site.js?v=14"></script>
+<script src="assets/js/viz.js?v=14"></script>
+<script src="assets/data/class-patterns.js?v=14"></script>
+</body>
+</html>

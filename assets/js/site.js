@@ -14,6 +14,7 @@
 
   const PAGES = [
     { href: 'index.html', label: 'Home' },
+    { href: 'class.html', label: '📘 Class sheets', match: /^class/ },
     { href: 'basics.html', label: '1 · C Basics' },
     { href: 'conditionals.html', label: '1b · Conditionals' },
     { href: 'loops.html', label: '2 · Loops' },
@@ -146,6 +147,7 @@
   }
   function autoExplain(t) {
     let m;
+    if ((m = /^#\s*define\s+(\w+)\s+(.+)$/.exec(t))) return 'Preprocessor constant: before compiling, every {' + m[1] + '} in the code is replaced by {' + m[2] + '}.';
     const cx = cppExplain(t);
     if (cx) return cx;
     const tail = s => { const p = /\)\s*printf\((.*)\);\s*$/.exec(s); return p ? ' Body: ' + printWhat(p[1]).replace(/\.$/, '') + ' each time.' : ''; };
@@ -160,9 +162,9 @@
     if ((m = /^if\s*\((.*)\)\s*\{?$/.exec(t))) return 'Check {' + m[1] + '}. The block below runs only if it is true.';
     if ((m = /^if\s*\((.*?)\)\s*(.+);$/.exec(t))) return 'If {' + m[1] + '} is true, do {' + m[2] + '}.';
     if ((m = /^printf\((.*)\);$/.exec(t))) return printWhat(m[1]);
-    if ((m = /^(?:int|char|double|long long|float|bool)\s+(\w+);$/.exec(t))) return 'Create the variable {' + m[1] + '}. It gets its value on a later line.';
-    if ((m = /^(?:int|char|double|long long|float|bool)\s+(\w+)\s*=\s*(.+);$/.exec(t))) return 'Create {' + m[1] + '} and set it to {' + m[2] + '}.';
-    if ((m = /^(?:int|char|double|long long|float|bool)\s+([\w\s,]+);$/.exec(t))) return 'Create the variables {' + m[1].replace(/\s+/g, '') + '}.';
+    if ((m = /^(?:(?:const|unsigned|signed|static)\s+)*(?:long long int|long long|long int|long double|long|short int|short|int|char|double|float|bool)\s+(\w+);$/.exec(t))) return 'Create the variable {' + m[1] + '}. It gets its value on a later line.';
+    if ((m = /^(?:(?:const|unsigned|signed|static)\s+)*(?:long long int|long long|long int|long double|long|short int|short|int|char|double|float|bool)\s+(\w+)\s*=\s*(.+);$/.exec(t))) return 'Create {' + m[1] + '} and set it to {' + m[2] + '}.';
+    if ((m = /^(?:(?:const|unsigned|signed|static)\s+)*(?:long long int|long long|long int|long double|long|short int|short|int|char|double|float|bool)\s+([\w\s,]+);$/.exec(t))) return 'Create the variables {' + m[1].replace(/\s+/g, '') + '}.';
     if ((m = /^scanf\((.*)\);$/.exec(t))) return 'Read the input values into {' + m[1].split(',').slice(1).map(s => s.trim().replace('&', '')).join('}, {') + '}.';
     if ((m = /^(\w+)\s*(\+\+|--);$/.exec(t))) return (m[2] === '++' ? 'Add 1 to {' : 'Subtract 1 from {') + m[1] + '}.';
     if ((m = /^(\w+(?:\[.*?\])*)\s*([-+*/%]?=)\s*(.+);$/.exec(t))) return m[2] === '=' ? 'Store {' + m[3] + '} in {' + m[1] + '}.' : 'Update {' + m[1] + '}: {' + m[1] + ' = ' + m[1] + ' ' + m[2][0] + ' ' + m[3] + '}.';
@@ -229,7 +231,7 @@
   // ---------- layout
   function topbar() {
     const here = location.pathname.split('/').pop() || 'index.html';
-    const nav = PAGES.map(p => '<a href="' + p.href + '" class="' + (p.href === here ? 'active' : '') + (p.soon ? ' soon' : '') + '">' + p.label + '</a>').join('');
+    const nav = PAGES.map(p => '<a href="' + p.href + '" class="' + (p.href === here || (p.match && p.match.test(here)) ? 'active' : '') + (p.soon ? ' soon' : '') + '">' + p.label + '</a>').join('');
     const el = document.createElement('header');
     el.className = 'topbar';
     el.innerHTML = '<div class="topbar-inner"><a class="brand" href="index.html"><span class="brand-mark">C++</span><span class="t">C / C++ Notes</span></a><nav class="nav">' + nav + '</nav></div>';
@@ -242,7 +244,8 @@
     const hs = [...document.querySelectorAll('.main h2[id], .main h3[id]')];
     side.innerHTML = '<div class="side-title">On this page</div>' + hs.map(h => {
       const c = h.dataset.count ? '<span class="count">' + h.dataset.count + '</span>' : '';
-      return '<a href="#' + h.id + '" class="' + (h.tagName === 'H3' ? 'sub' : '') + '">' + esc(h.dataset.short || h.textContent) + c + '</a>';
+      const text = h.dataset.short || [...h.childNodes].filter(n => !(n.classList && n.classList.contains('secnum'))).map(n => n.textContent).join('').trim();
+      return '<a href="#' + h.id + '" class="' + (h.tagName === 'H3' ? 'sub' : '') + '">' + esc(text) + c + '</a>';
     }).join('');
     const links = [...side.querySelectorAll('a')];
     const obs = new IntersectionObserver(es => {
@@ -272,7 +275,7 @@
   }
 
   function miniPreview(def) {
-    if (!def.grid || !window.CTrace) return '';
+    if (!def.grid || !window.CTrace || def.noTrace) return '';
     const pc = CN.parseCode(def.code);
     const r = CTrace.run(pc.text, def.previewInput || '4');
     if (r.error) return '';
@@ -282,16 +285,19 @@
 
   function renderBody(def, body) {
     const pc = CN.parseCode(def.code);
-    const res = CTrace.run(pc.text, def.input || '');
+    const res = def.noTrace ? { out: def.staticOut, inputs: [] } : CTrace.run(pc.text, def.input || '');
     let h = '';
+    if (def.sheet) h += '<div class="sheetref">📄 Your class sheet: <b>' + esc(def.sheet) + '</b>' + (def.stars ? ' · difficulty ' + '★'.repeat(def.stars) : '') + '</div>';
     if (def.prompt) h += '<h4>Problem</h4><div>' + def.prompt + '</div>';
+    if (def.sheetNote) h += '<div class="callout trap"><div class="callout-title">About the sheet’s sample</div>' + def.sheetNote + '</div>';
     if (def.src) h += '<div class="src">From your repo: <code>' + esc(def.src) + '</code> (now on the <code>legacy</code> branch)</div>';
     h += '<h4>Output' + (def.input ? ' for input <code>' + esc(def.input.trim().replace(/\s+/g, ' ')) + '</code>' : '') + '</h4><pre class="console">' + CN.consoleHTML(res) + '</pre>';
     if (def.tests) {
       const strip = r => { let o = r.out; for (const [a, b] of r.inputs.slice().reverse()) o = o.slice(0, a) + o.slice(b); return o.replace(/\n$/, ''); };
-      h += '<h4>Output for other inputs</h4><div class="table-scroll"><table class="tbl"><tr><th>input</th><th>output</th></tr>' + def.tests.map(t => {
+      const ex = def.expect || [];
+      h += '<h4>Output for other inputs</h4><div class="table-scroll"><table class="tbl"><tr><th>input</th><th>output</th>' + (ex.length ? '<th>sheet’s sample</th>' : '') + '</tr>' + def.tests.map((t, k) => {
         const r = CTrace.run(pc.text, t);
-        return '<tr><td><code>' + esc(t) + '</code></td><td><pre class="console" style="margin:0;padding:4px 8px">' + esc(r.error ? 'error: ' + r.error.msg : strip(r)) + '</pre></td></tr>';
+        return '<tr><td><code class="wrap">' + esc(t) + '</code></td><td><pre class="console" style="margin:0;padding:4px 8px">' + esc(r.error ? 'error: ' + r.error.msg : strip(r)) + '</pre></td>' + (ex.length ? '<td><pre class="console" style="margin:0;padding:4px 8px">' + esc(ex[k + 1] || '') + '</pre></td>' : '') + '</tr>';
       }).join('') + '</table></div>';
     }
     if (def.idea) h += '<h4>How to think about it</h4><div class="callout idea"><div class="callout-title">Idea</div>' + def.idea + '</div>';
@@ -299,13 +305,14 @@
       const [head, ...rows] = def.formula;
       h += '<div class="table-scroll"><table class="tbl formula"><tr>' + head.map(x => '<th>' + x + '</th>').join('') + '</tr>' + rows.map(r => '<tr>' + r.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') + '</table></div>';
     }
-    h += '<h4>Run it line by line</h4><div class="viz-host"></div>';
+    h += def.noTrace ? '<div class="callout"><div class="callout-title">Why there is no visualiser here</div>This program prints values bigger than the in-browser tracer can hold exactly (64-bit limits / long double), so the output above is the real output from gcc. Every line is still explained below.</div>' : '<h4>Run it line by line</h4><div class="viz-host"></div>';
     h += '<h4>Every line explained</h4><div class="table-scroll"><table class="lines">' + pc.lines.map((l, i) =>
       '<tr data-line="' + (i + 1) + '" class="' + (l.code.trim() ? '' : 'blank') + '"><td class="ln">' + (i + 1) + '</td><td class="lc">' + CN.highlight(l.code) + '</td><td class="lx">' + (l.why || '<span class="muted">—</span>') + '</td></tr>').join('') + '</table></div>';
     if (def.complexity) h += '<h4>Complexity</h4><p>' + def.complexity + '</p>';
     if (def.traps && def.traps.length) h += '<div class="callout trap"><div class="callout-title">Common mistakes</div><ul>' + def.traps.map(t => '<li>' + t + '</li>').join('') + '</ul></div>';
     if (def.tryit && def.tryit.length) h += '<div class="callout tip"><div class="callout-title">Try it yourself</div><ul>' + def.tryit.map(t => '<li>' + t + '</li>').join('') + '</ul></div>';
     body.innerHTML = h;
+    if (def.noTrace) return;
     const viz = CN.viz(body.querySelector('.viz-host'), def, pc);
     body.querySelectorAll('.lines tr').forEach(tr => tr.addEventListener('click', () => {
       viz.jumpToLine(+tr.dataset.line);
@@ -319,7 +326,7 @@
     el.id = def.id;
     if (store.get('solved:' + def.id)) el.classList.add('solved');
     el.innerHTML = '<div class="prob-head"><span class="pno">' + no + '</span><span class="ptitle">' + esc(def.title) + '</span>' +
-      miniPreview(def) + (def.level ? '<span class="pill ' + def.level + '">' + def.level + '</span>' : '') + lcLink(def) +
+      miniPreview(def) + (def.tag ? '<span class="pill sheet" title="' + esc(def.sheet || '') + '">' + esc(def.tag) + '</span>' : '') + (def.level ? '<span class="pill ' + def.level + '">' + def.level + '</span>' : '') + lcLink(def) +
       '<label class="done-box" title="Mark as solved"><input type="checkbox"' + (store.get('solved:' + def.id) ? ' checked' : '') + '> done</label><span class="chev">▶</span></div><div class="prob-body" hidden></div>';
     const head = el.querySelector('.prob-head'), body = el.querySelector('.prob-body');
     let built = false;

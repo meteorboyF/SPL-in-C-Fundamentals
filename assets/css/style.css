@@ -72,6 +72,12 @@ table { border-collapse: collapse; }
 .lead { font-size: 1.06rem; color: var(--muted); max-width: 75ch; }
 .foot { border-top: 1px solid var(--border); color: var(--faint); font-size: .85rem; padding: 24px 20px 40px; text-align: center; }
 
+/* class-sheet sub navigation */
+.subnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.subnav a { font-size: .84rem; padding: 4px 11px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
+.subnav a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.subnav a.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+
 /* ---------- callouts, pills, buttons ---------- */
 .callout { border: 1px solid var(--border); border-left: 4px solid var(--accent); background: var(--surface); border-radius: var(--radius); padding: 12px 16px; margin: 14px 0; }
 .callout-title { font-weight: 700; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
@@ -100,6 +106,7 @@ table { border-collapse: collapse; }
 .tbl th { background: var(--surface-2); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .tbl tr:last-child td { border-bottom: 0; }
 .tbl td code { white-space: pre; }
+.tbl td code.wrap { white-space: normal; word-break: break-word; display: inline-block; max-width: 260px; }
 .table-scroll { overflow-x: auto; }
 
 /* ---------- static code blocks ---------- */
@@ -334,6 +341,10 @@ a.card:hover { border-color: var(--accent); text-decoration: none; transform: tr
 .mcell.on { background: #ffd84d; border-color: #e0a800; }
 .mem-f { font: .78rem var(--mono); margin-top: 4px; }
 .mem-note { margin: 6px 0 0; }
+
+.pill.sheet { background: #eef7ff; color: #1864ab; border-color: #c5dcf5; }
+.sheetref { margin-top: 12px; display: inline-block; font-size: .84rem; background: #eef7ff; border: 1px solid #c5dcf5; color: #1d3f66; border-radius: 8px; padding: 4px 10px; }
+.sheet-map td:first-child { white-space: nowrap; font-weight: 600; }
 
 /* quiz / practice mode */
 .viz.quiz .vrow .vv, .viz.quiz .viz-out pre, .viz.quiz .arr .cell b { filter: blur(5px); cursor: help; }

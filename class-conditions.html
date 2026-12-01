@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditions — C / C++ Notes</title>
+<meta name="description" content="UIU CSE 1112 Condition problem sheet solved: ladders, switch, menus, flags, explained line by line.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><text x='16' y='21' font-size='12' text-anchor='middle' fill='white' font-family='monospace' font-weight='700'>C++</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=14">
+</head>
+<body>
+<div class="wrap layout">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <nav class="subnav"><a href="class.html">Overview</a><a href="class-basics.html">Intro & Operators</a><a href="class-conditions.html" class="on">Conditions</a><a href="class-loops.html">Loops</a><a href="class-patterns.html">Nested loops & patterns</a><a href="class-arrays.html">Arrays (1D & 2D)</a></nav>
+    <span class="badge">Class sheets · 03 Conditions</span>
+    <h1>Conditions</h1>
+    <p class="lead">All 15 condition problems grouped by pattern, with every branch runnable using the <b>try:</b> buttons, and the <b>Decisions</b> tab showing which checks were true or false.</p>
+    <h2 id="tips"><span class="secnum">★</span>Tricks & tips for this sheet</h2>
+    <div class="callout tip"><div class="callout-title">The case-table method</div>List every possible output, write the condition for each, pick a test input for each, then order the tests from the <b>most specific</b> to the most general. Every problem here has <b>try:</b> buttons that run each branch, and a <b>Decisions</b> tab.</div>
+    <div class="callout idea"><div class="callout-title">Range ladders: lower bounds only</div>Test <code>m &gt;= 90</code>, then <code>m &gt;= 86</code>, and so on. Each else already guarantees the upper bound, and decimals like 89.5 can’t fall into a gap.</div>
+    <div class="callout idea"><div class="callout-title">switch vs if</div>Use <code>switch</code> for one variable against fixed constants (digits, menu choices, operators). Use <code>if</code> for ranges or for conditions on several variables. Stack cases with no <code>break</code> to share one body.</div>
+    <div class="callout idea"><div class="callout-title">Flags</div>A 0/1 variable that remembers “has this already happened?”. It lets later code (or later tries in a game) be skipped without loops.</div>
+    <div class="callout trap"><div class="callout-title">Traps</div><ul><li><code>=</code> instead of <code>==</code>.</li><li><code>n % 2 == 1</code> is wrong for negative numbers.</li><li><code>n &amp; n-1 == 0</code> needs brackets.</li><li>Comparing doubles with <code>==</code>.</li><li>A forgotten <code>break</code> in a switch.</li></ul></div>
+    <section><h2 id="cc-A" data-short="A · Comparisons"><span class="secnum">A</span>Sign, parity and comparison</h2>
+      <p class="muted">Two or three outcomes from one comparison.</p>
+      <div class="plist" data-group="cc:A" data-prefix="A"></div></section>
+    <section><h2 id="cc-B" data-short="B · Ranges"><span class="secnum">B</span>Ranges and classification</h2>
+      <p class="muted">Grade ladders, character ranges, combined requirements.</p>
+      <div class="plist" data-group="cc:B" data-prefix="B"></div></section>
+    <section><h2 id="cc-C" data-short="C · switch"><span class="secnum">C</span>Value → word with switch</h2>
+      <p class="muted">One variable, many constants.</p>
+      <div class="plist" data-group="cc:C" data-prefix="C"></div></section>
+    <section><h2 id="cc-D" data-short="D · Validation"><span class="secnum">D</span>Validation chains and bit tricks</h2>
+      <p class="muted">Validate first, then compute. Leap years, powers of two.</p>
+      <div class="plist" data-group="cc:D" data-prefix="D"></div></section>
+    <section><h2 id="cc-E" data-short="E · Calculators & menus"><span class="secnum">E</span>Calculators and menus</h2>
+      <p class="muted">switch on an operator or choice, nested menus, guarding a division.</p>
+      <div class="plist" data-group="cc:E" data-prefix="E"></div></section>
+    <section><h2 id="cc-F" data-short="F · Flags"><span class="secnum">F</span>Games with flags (no loops)</h2>
+      <p class="muted">Remembering state with a flag variable.</p>
+      <div class="plist" data-group="cc:F" data-prefix="F"></div></section>
+    <section><h2 id="cc-G" data-short="G · Extra practice"><span class="secnum">G</span>Extra practice (not on the sheet)</h2>
+      <p class="muted">More decision problems.</p>
+      <div class="plist" data-group="cc:G" data-prefix="G"></div></section>
+
+  </main>
+</div>
+<script src="assets/js/cinterp.js?v=14"></script>
+<script src="assets/js/site.js?v=14"></script>
+<script src="assets/js/viz.js?v=14"></script>
+<script src="assets/data/class-conditions.js?v=14"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loops — C / C++ Notes</title>
+<meta name="description" content="UIU CSE 1112 Loop problem sheet solved: series, digits, number theory, games, explained line by line.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><text x='16' y='21' font-size='12' text-anchor='middle' fill='white' font-family='monospace' font-weight='700'>C++</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=14">
+</head>
+<body>
+<div class="wrap layout">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <nav class="subnav"><a href="class.html">Overview</a><a href="class-basics.html">Intro & Operators</a><a href="class-conditions.html">Conditions</a><a href="class-loops.html" class="on">Loops</a><a href="class-patterns.html">Nested loops & patterns</a><a href="class-arrays.html">Arrays (1D & 2D)</a></nav>
+    <span class="badge">Class sheets · 04 Loop</span>
+    <h1>Loops</h1>
+    <p class="lead">All 20 loop problems grouped by technique. Series problems have a <b>Sequence</b> tab that tabulates every term the loop produces.</p>
+    <h2 id="tips"><span class="secnum">★</span>Tricks & tips for this sheet</h2>
+    <div class="callout tip"><div class="callout-title">Which loop?</div><code>for</code> when you know how many times (N terms, N students). <code>while</code> when you stop on a condition (digits left, until X reaches Y). <code>while (1)</code> + <code>break</code> for sentinel input (“until the user types A”).</div>
+    <div class="callout idea"><div class="callout-title">The separator trick</div>To print “1, 2, 3” with no trailing comma, print <code>", "</code> <b>before</b> every item except the first: <code>if (i &gt; 1) printf(", ");</code>.</div>
+    <div class="callout idea"><div class="callout-title">Series: formula or carry?</div>If term i has a formula (2i−1, i²(i+1)), compute it from i. If each term grows from the last one (1, 12, 123 or xⁿ/n!), keep it in a variable declared <b>outside</b> the loop and update it.</div>
+    <div class="callout idea"><div class="callout-title">The digit toolkit</div><code>n % 10</code> is the last digit, <code>n /= 10</code> drops it, and <code>rev = rev*10 + d</code> appends a digit. Copy n first if you still need it afterwards.</div>
+    <div class="callout trap"><div class="callout-title">Traps</div><ul><li>Factorials and nCr overflow an int quickly (use <code>long long</code>, and build nCr step by step).</li><li>1 is not prime.</li><li>A <code>;</code> right after <code>for (…)</code>.</li><li>Forgetting to reset an accumulator inside an outer loop.</li></ul></div>
+    <section><h2 id="clp-A" data-short="A · Printing series"><span class="secnum">A</span>Printing a series</h2>
+      <p class="muted">One term per iteration, with clean separators.</p>
+      <div class="plist" data-group="clp:A" data-prefix="A"></div></section>
+    <section><h2 id="clp-B" data-short="B · Sums of series"><span class="secnum">B</span>Sums of series</h2>
+      <p class="muted">Accumulators, sign flips, appending digits, Taylor series.</p>
+      <div class="plist" data-group="clp:B" data-prefix="B"></div></section>
+    <section><h2 id="clp-C" data-short="C · Many inputs"><span class="secnum">C</span>Reading many inputs</h2>
+      <p class="muted">Running totals, per-record processing, sentinel loops.</p>
+      <div class="plist" data-group="clp:C" data-prefix="C"></div></section>
+    <section><h2 id="clp-D" data-short="D · Simulations"><span class="secnum">D</span>Simulations and games</h2>
+      <p class="muted">while loops with a moving state, break with a flag.</p>
+      <div class="plist" data-group="clp:D" data-prefix="D"></div></section>
+    <section><h2 id="clp-E" data-short="E · Digits"><span class="secnum">E</span>Digit manipulation</h2>
+      <p class="muted">Reverse and palindrome with % and /.</p>
+      <div class="plist" data-group="clp:E" data-prefix="E"></div></section>
+    <section><h2 id="clp-F" data-short="F · Number theory"><span class="secnum">F</span>Number theory</h2>
+      <p class="muted">Factorial, nCr, powers, GCD/LCM, primes.</p>
+      <div class="plist" data-group="clp:F" data-prefix="F"></div></section>
+    <section><h2 id="clp-G" data-short="G · Fibonacci"><span class="secnum">G</span>Fibonacci</h2>
+      <p class="muted">Sliding the last two values forward.</p>
+      <div class="plist" data-group="clp:G" data-prefix="G"></div></section>
+    <section><h2 id="clp-H" data-short="H · Extra practice"><span class="secnum">H</span>Extra practice (not on the sheet)</h2>
+      <p class="muted">Strong and perfect numbers, primes in a range, cos x, binary.</p>
+      <div class="plist" data-group="clp:H" data-prefix="H"></div></section>
+
+  </main>
+</div>
+<script src="assets/js/cinterp.js?v=14"></script>
+<script src="assets/js/site.js?v=14"></script>
+<script src="assets/js/viz.js?v=14"></script>
+<script src="assets/data/class-loops.js?v=14"></script>
+</body>
+</html>

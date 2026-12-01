@@ -16,6 +16,10 @@ trace table, and your own input).
 | `arrays.html` | 1D / 2D / 3D / K-dimensional arrays and vectors + 59 problems (easy, medium, hard, matrices, K arrays) |
 | `patterns.html` | 3 methods and 52 patterns in 10 categories, from squares to the spiral matrix |
 
+## Class sheets (UIU CSE 1112)
+
+`class.html` and `class-*.html` solve every problem from the course's practice sheets (Intro, Operators, Conditions, Loop, Nested loop, 1D and multi-dimensional arrays, plus the pattern handouts), grouped by technique, with tricks, the sheet's sample output next to the real one, notes where a sheet's sample is wrong, and extra problems. `tools/build-class-pages.py` generates those pages; `assets/data/class-*.js` holds the problems.
+
 The original pattern programs (`Patterns/*.c`) live on the [`legacy`](../../tree/legacy) branch.
 
 ## How it works
@@ -45,5 +49,6 @@ int main() {
 Then check that the in-browser interpreter prints exactly what gcc prints:
 
 ```bash
-node tools/verify.js
+node tools/verify.js              # interpreter output == gcc output (and == the sheet's sample when given)
+node tools/check-explanations.js  # every code line has an explanation
 ```

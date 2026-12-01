@@ -40,22 +40,22 @@
       if (c === '#') { // preprocessor: only simple object-like #define is honoured
         let j = i; while (j < n && src[j] !== '\n') j++;
         const m = /^#\s*define\s+([A-Za-z_]\w*)\s+(.+)$/.exec(src.slice(i, j).trim());
-        if (m) defines[m[1]] = lex(m[2]).toks;
+        if (m) defines[m[1]] = lex(m[2]).toks.filter(t => t.k !== 'eof');
         i = j; continue;
       }
       if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(src[i + 1]))) {
         let j = i, isFloat = false, v;
         if (c === '0' && /[xX]/.test(src[i + 1])) {
-          j += 2; while (/[0-9a-fA-F]/.test(src[j])) j++;
+          j += 2; while (/[0-9a-fA-F]/.test((src[j] || ''))) j++;
           v = parseInt(src.slice(i, j), 16);
         } else {
-          while (/[0-9]/.test(src[j])) j++;
-          if (src[j] === '.') { isFloat = true; j++; while (/[0-9]/.test(src[j])) j++; }
-          if (/[eE]/.test(src[j])) { isFloat = true; j++; if (/[+-]/.test(src[j])) j++; while (/[0-9]/.test(src[j])) j++; }
+          while (/[0-9]/.test((src[j] || ''))) j++;
+          if ((src[j] || '') === '.') { isFloat = true; j++; while (/[0-9]/.test((src[j] || ''))) j++; }
+          if (/[eE]/.test((src[j] || ''))) { isFloat = true; j++; if (/[+-]/.test((src[j] || ''))) j++; while (/[0-9]/.test((src[j] || ''))) j++; }
           v = parseFloat(src.slice(i, j));
         }
         let suf = '';
-        while (/[uUlLfF]/.test(src[j])) { suf += src[j]; j++; }
+        while (/[uUlLfF]/.test((src[j] || ''))) { suf += (src[j] || ''); j++; }
         const t = isFloat || /f/i.test(suf) ? 'double' : (/l/i.test(suf) ? 'long' : 'int');
         toks.push({ k: 'num', v, t: t === 'int' && v > 2147483647 ? 'long' : t, line, text: src.slice(i, j) });
         i = j; continue;
@@ -879,11 +879,21 @@
       else v = parseInt(tok, 10);
       if (typeof v === 'number' && isNaN(v)) v = 0;
       ref.set(v);
-      const s = out.length;
-      out += tok + '\n';
-      inputMarks.push([s, out.length]);
-      gridStart = out.length;
+      echoInput(tok);
       return tok;
+    }
+    // show typed input in the console; reads with no output in between share one line, like in a terminal
+    function echoInput(tok) {
+      const last = inputMarks[inputMarks.length - 1];
+      if (last && last[1] === out.length) {
+        out = out.slice(0, -1) + ' ' + tok + '\n';
+        last[1] = out.length;
+      } else {
+        const st = out.length;
+        out += tok + '\n';
+        inputMarks.push([st, out.length]);
+      }
+      gridStart = out.length;
     }
 
     function binop(op, a, b) {
@@ -940,6 +950,11 @@
       llabs: a => ({ v: Math.abs(a[0].v), t: 'long' }),
       fabs: a => ({ v: Math.abs(a[0].v), t: 'double' }),
       sqrt: a => ({ v: Math.sqrt(a[0].v), t: 'double' }),
+      sin: a => ({ v: Math.sin(a[0].v), t: 'double' }),
+      cos: a => ({ v: Math.cos(a[0].v), t: 'double' }),
+      tan: a => ({ v: Math.tan(a[0].v), t: 'double' }),
+      exp: a => ({ v: Math.exp(a[0].v), t: 'double' }),
+      atan: a => ({ v: Math.atan(a[0].v), t: 'double' }),
       cbrt: a => ({ v: Math.cbrt(a[0].v), t: 'double' }),
       pow: a => ({ v: Math.pow(a[0].v, a[1].v), t: 'double' }),
       floor: a => ({ v: Math.floor(a[0].v), t: 'double' }),
@@ -990,13 +1005,20 @@
       }
       if (name === 'scanf') {
         const fmt = String(evalE(e.args[0]).v);
-        const specs = (fmt.match(/%l*[a-z]/g) || []).map(s => s.slice(-1));
-        let got = 0;
-        e.args.slice(1).forEach((a, i) => {
+        const specs = (fmt.match(/%\*?[lhL]*[a-z]/g) || []);
+        let got = 0, ai = 1;
+        for (const sp of specs) {
+          if (sp[1] === '*') { // %*d: read a value and throw it away
+            if (inPos >= inTokens.length) throw CError('the program wants more input — add a value in the input box', curLine);
+            echoInput(inTokens[inPos++]);
+            continue;
+          }
+          const a = e.args[ai++];
+          if (!a) break;
           if (a.k !== 'addr' && !(a.k === 'id')) throw CError('scanf needs &variable', curLine);
-          readInto(lref(a.k === 'addr' ? a.a : a), specs[i]);
+          readInto(lref(a.k === 'addr' ? a.a : a), sp.slice(-1));
           got++;
-        });
+        }
         return { v: got, t: 'int' };
       }
       if (name === 'putchar') { const a = evalE(e.args[0]); out += String.fromCharCode(a.v); return a; }

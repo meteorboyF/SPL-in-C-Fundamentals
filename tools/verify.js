@@ -24,11 +24,18 @@ for (const d of CN.items) {
   try {
     if (!fs.existsSync(exe)) execFileSync(cpp ? 'g++' : 'gcc', ['-Wall', '-Wno-unused-variable', src, '-o', exe, '-lm'], { stdio: ['ignore', 'ignore', 'pipe'] });
   } catch (e) { bad++; console.log('✗ COMPILE', d.id, String(e.stderr || e.message).slice(0, 400)); continue; }
-  for (const input of [d.input || ''].concat(d.tests || [])) {
+  const allIn = [d.input || ''].concat(d.tests || []);
+  for (let ii = 0; ii < allIn.length; ii++) {
+    const input = allIn[ii];
     runs++;
     let real;
-    try { real = execFileSync(exe, { input: input + '\n' }).toString(); }
+    try { real = execFileSync(exe, /scanf|cin|getchar/.test(code) ? { input: input + '\n' } : { stdio: ['ignore', 'pipe', 'pipe'] }).toString(); }
     catch (e) { bad++; console.log('✗ RUN', d.id, input, e.message.slice(0, 200)); continue; }
+    if (d.expect && d.expect[ii] != null) { // the class sheet's sample output (whitespace-insensitive)
+      const norm = x => String(x).replace(/_/g, ' ').split('\n').map(l => l.trim().replace(/\s+/g, ' ')).filter(Boolean).join('\n');
+      if (norm(real) !== norm(d.expect[ii])) { bad++; console.log('✗ SHEET', d.id, JSON.stringify(input)); console.log('sheet:', JSON.stringify(d.expect[ii])); console.log('gcc  :', JSON.stringify(real)); }
+    }
+    if (d.noTrace) { if (d.staticOut !== real) { bad++; console.log('✗ STATIC', d.id, JSON.stringify(real)); } continue; }
     const r = CTrace.run(code, input);
     let mine = r.out;
     for (const [a, b] of r.inputs.slice().reverse()) mine = mine.slice(0, a) + mine.slice(b);

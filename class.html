@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class sheets — C / C++ Notes</title>
+<meta name="description" content="UIU CSE 1112 lab practice sheets organised topic-wise, every problem solved, explained line by line and visualised.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><text x='16' y='21' font-size='12' text-anchor='middle' fill='white' font-family='monospace' font-weight='700'>C++</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=14">
+</head>
+<body>
+<div class="wrap layout">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <nav class="subnav"><a href="class.html" class="on">Overview</a><a href="class-basics.html">Intro & Operators</a><a href="class-conditions.html">Conditions</a><a href="class-loops.html">Loops</a><a href="class-patterns.html">Nested loops & patterns</a><a href="class-arrays.html">Arrays (1D & 2D)</a></nav>
+    <span class="badge">UIU CSE 1112 · Structured Programming Language Lab</span>
+    <h1>Your class sheets, solved</h1>
+    <p class="lead">All the practice problems from your class folder (Intro, Operators, Conditions, Loop, Nested loop, 1D and multi-dimensional arrays, plus three pattern handouts), <b>organised by technique</b>. Every problem has an idea box with tricks, a solution where every line is explained, the real output next to the sheet’s sample, and the line-by-line visualiser. Each topic also has extra related problems.</p>
+    <h2 id="materials"><span class="secnum">1</span>What was in your folder</h2>
+    <table class="tbl">
+      <tr><th>file</th><th>what it is</th><th>where it went</th></tr>
+      <tr><td>01 Intro.pdf</td><td>15 introductory problems (printf, types, scanf, constants, scope)</td><td><a href="class-basics.html">Intro &amp; Operators</a></td></tr>
+      <tr><td>02 Operators.pdf</td><td>15 operator problems (arithmetic, ++/--, casting, logic, formulas)</td><td><a href="class-basics.html">Intro &amp; Operators</a></td></tr>
+      <tr><td>03 Conditions.pdf</td><td>15 condition problems (ladders, switch, menus, flags)</td><td><a href="class-conditions.html">Conditions</a></td></tr>
+      <tr><td>04 Loop.pdf</td><td>20 loop problems (series, digits, number theory, games)</td><td><a href="class-loops.html">Loops</a></td></tr>
+      <tr><td>06 Nested loop.pdf</td><td>18 pattern problems</td><td><a href="class-patterns.html">Nested loops &amp; patterns</a></td></tr>
+      <tr><td>Note for Patterns in C.pdf · Pattern Coding Series.pdf · pattern-printing-in-c.pdf</td><td>pattern handouts: worked patterns and their logic</td><td><a href="class-patterns.html#cn-F">Patterns · section F</a> (the new ones) and the main <a href="patterns.html">Patterns</a> page</td></tr>
+      <tr><td>1D_Array_related_problems.pdf</td><td>16 one-dimensional array problems</td><td><a href="class-arrays.html">Arrays</a> A–F</td></tr>
+      <tr><td>MultiD Array_related_problems.pdf</td><td>15 matrix problems</td><td><a href="class-arrays.html#ca-G">Arrays</a> G–J</td></tr>
+      <tr><td>Introduction to C Basics and Conditionals.pdf · Introduction to Loop.pdf · Introduction to Array.pdf</td><td>CSE 1112 lab slides (theory)</td><td>covered in the notes of <a href="basics.html">C Basics</a>, <a href="loops.html">Loops</a>, <a href="arrays.html">Arrays</a></td></tr>
+    </table>
+
+    <h2 id="topics"><span class="secnum">2</span>Topic pages</h2>
+    <div class="cards">
+      <a class="card" href="class-basics.html"><span class="ic">1</span><h3>Intro &amp; Operators</h3><p>Output and escapes, data types, scanf, constants and scope, printf formatting, arithmetic, ++/--, casting, formulas, logic.</p><span class="pill accent" data-count="cb"></span></a>
+      <a class="card" href="class-conditions.html"><span class="ic">2</span><h3>Conditions</h3><p>Comparisons, range ladders, switch, validation chains, calculators and menus, a game with flags.</p><span class="pill accent" data-count="cc"></span></a>
+      <a class="card" href="class-loops.html"><span class="ic">3</span><h3>Loops</h3><p>Printing series, sums of series, reading many inputs, simulations, digits, number theory, Fibonacci.</p><span class="pill accent" data-count="clp"></span></a>
+      <a class="card" href="class-patterns.html"><span class="ic">4</span><h3>Nested loops &amp; patterns</h3><p>Blocks, triangles, right alignment, pyramids and diamonds, grid-condition shapes, plus the handout patterns.</p><span class="pill accent" data-count="cn"></span></a>
+      <a class="card" href="class-arrays.html"><span class="ic">5</span><h3>Arrays (1D &amp; 2D)</h3><p>Traversal, search, reverse/copy/swap, bubble sort, set operations, matrix arithmetic, diagonals and position masks.</p><span class="pill accent" data-count="ca"></span></a>
+    </div>
+
+    <h2 id="map"><span class="secnum">3</span>Every sheet question → where it is solved</h2>
+    <p class="muted">Each question is grouped with the ones solved by the same technique. Click one to open its solution.</p>
+    <div id="sheetmap"></div>
+
+    <h2 id="how"><span class="secnum">4</span>How to use these with the lab</h2>
+    <div class="steps-row">
+    <div class="callout "><div class="callout-title">1 · Try first</div>Read the question and the “How to think about it” box, close it, and write your own code. The sheet’s difficulty stars are shown on every card.</div>
+    <div class="callout tip"><div class="callout-title">2 · Compare</div>Run your input in the visualiser’s input box. The “sheet’s sample” column shows what the sheet expects for each input.</div>
+    <div class="callout idea"><div class="callout-title">3 · Trace</div>Use the Trace table / Decisions / Arrays tabs to see why it works, and 🎯 Trace it myself before your lab quiz.</div>
+    </div>
+    <div class="callout trap"><div class="callout-title">Mistakes found in the sheets</div>A few sample outputs on the sheets are wrong (Operators Q9, Q11, Q13, Q14 and Conditions Q13, for example). Those problems have a red “About the sheet’s sample” box explaining the correct answer, so a correct program won’t look wrong to you.</div>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var pages = { cb: 'class-basics.html', cc: 'class-conditions.html', clp: 'class-loops.html', cn: 'class-patterns.html', ca: 'class-arrays.html' };
+      var names = { cb: { A: 'Output & escapes', B: 'Variables & types', C: 'Input with scanf', D: 'Constants & scope', E: 'printf formatting', F: 'Arithmetic', G: '++ / compound', H: 'Conversions', I: 'Formulas', J: 'Logic', K: 'Extra' },
+        cc: { A: 'Comparisons', B: 'Ranges & classification', C: 'switch', D: 'Validation', E: 'Calculators & menus', F: 'Flags', G: 'Extra' },
+        clp: { A: 'Printing series', B: 'Sums of series', C: 'Many inputs', D: 'Simulations', E: 'Digits', F: 'Number theory', G: 'Fibonacci', H: 'Extra' },
+        cn: { A: 'Square blocks', B: 'Left triangles', C: 'Right-aligned', D: 'Pyramids & diamonds', E: 'Grid shapes', F: 'Handouts' },
+        ca: { A: 'Traverse', B: 'Search & extremes', C: 'Copy/reverse/swap', D: 'Modify', E: 'Sorting', F: 'Set operations', G: '2D input/output', H: 'Matrix arithmetic', I: 'Diagonals & masks', J: 'Transform & check', K: 'Extra' } };
+      var bySheet = {}, extra = {};
+      CN.items.forEach(function (d) {
+        if (!d.group) return;
+        var g = d.group.split(':'), key = g[0];
+        if (!pages[key]) return;
+        extra[key] = (extra[key] || 0) + 1;
+        if (!d.sheet) return;
+        var s = d.sheet.split(' · ')[0];
+        (bySheet[s] = bySheet[s] || []).push(d);
+      });
+      document.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = (extra[el.dataset.count] || 0) + ' problems'; });
+      var h = '';
+      Object.keys(bySheet).forEach(function (s) {
+        var list = bySheet[s].slice().sort(function (a, b) { return (parseInt(a.sheet.split('Q')[1]) || 99) - (parseInt(b.sheet.split('Q')[1]) || 99); });
+        h += '<h3>' + s + ' <span class="muted small">(' + list.length + ')</span></h3><div class="table-scroll"><table class="tbl sheet-map"><tr><th>question</th><th>solution</th><th>category</th><th>difficulty</th></tr>';
+        list.forEach(function (d) {
+          var g = d.group.split(':');
+          h += '<tr><td>' + d.sheet.split(' · ')[1] + '</td><td><a href="' + pages[g[0]] + '#' + d.id + '">' + CN.esc(d.title) + '</a></td><td>' + g[1] + ' · ' + names[g[0]][g[1]] + '</td><td>' + (d.stars ? '★'.repeat(d.stars) : '') + '</td></tr>';
+        });
+        h += '</table></div>';
+      });
+      document.getElementById('sheetmap').innerHTML = h;
+    });
+    </script>
+  </main>
+</div>
+<script src="assets/js/cinterp.js?v=14"></script>
+<script src="assets/js/site.js?v=14"></script>
+<script src="assets/js/viz.js?v=14"></script>
+<script src="assets/data/class-basics.js?v=14"></script>
+<script src="assets/data/class-conditions.js?v=14"></script>
+<script src="assets/data/class-loops.js?v=14"></script>
+<script src="assets/data/class-patterns.js?v=14"></script>
+<script src="assets/data/class-arrays.js?v=14"></script>
+</body>
+</html>
