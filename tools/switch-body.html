@@ -1,0 +1,84 @@
+<body>
+<div class="wrap layout">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <span class="badge">Step 1 · Conditionals · switch-case</span>
+    <h1>switch-case</h1>
+    <p class="lead"><code>switch</code> picks one of many paths by comparing <b>one integer value</b> against a list of <b>constants</b>. It does the same job as an <code>if … else if</code> chain of <code>==</code> tests, but reads like a table. This page puts the two side by side, shows exactly how a switch runs, and lists what it can and cannot do, with the real compiler errors.</p>
+
+    <h2 id="syntax"><span class="secnum">1</span>Syntax</h2>
+    <div class="vs">
+      <div><pre class="c">
+switch (expression) {        // an integer value, worked out once
+    case CONSTANT_1:
+        statements;
+        break;               // leave the switch
+    case CONSTANT_2:
+    case CONSTANT_3:         // two labels, one body
+        statements;
+        break;
+    default:                 // optional: no case matched
+        statements;
+}</pre></div>
+      <div class="callout"><div class="callout-title">The rules</div><ul>
+        <li>The <b>expression</b> must have an integer type: int, char, long, enum … (not float, not a string).</li>
+        <li>Every <code>case</code> label must be a <b>constant</b> known at compile time, and no two labels can be equal.</li>
+        <li>A case label is a <b>jump target</b>, not a separate block. Once execution lands on it, it keeps going down through the following cases until a <code>break</code> (or <code>return</code>, or the closing <code>}</code>).</li>
+        <li><code>default</code> is optional, can be anywhere, and runs only when no case matches.</li>
+        <li>The braces <code>{ }</code> around the whole body are required. The braces around each case are not (add them if you declare variables).</li>
+      </ul></div>
+    </div>
+
+    <h2 id="how"><span class="secnum">2</span>How a switch runs</h2>
+    <ol>
+      <li>The expression is evaluated <b>once</b>.</li>
+      <li>Execution <b>jumps</b> to the matching <code>case</code> label (or to <code>default</code>, or past the switch if there is neither). The other cases are not tested one by one, unlike an else-if chain.</li>
+      <li>Statements run <b>downwards</b> from there, through any later labels, until a <code>break</code>.</li>
+    </ol>
+    <p>Open the <b>Decisions</b> tab in each example: it shows the single “switch on … → jump to case …” step.</p>
+    <div data-example="ex-sw-basic"></div>
+    <div data-example="ex-sw-fall"></div>
+
+    <h2 id="vs"><span class="secnum">3</span>if-else ⇄ switch, side by side</h2>
+    <p class="muted">The same program written both ways. Left: the if-else chain. Right: the equivalent switch.</p>
+__PAIRS__
+    <h2 id="details"><span class="secnum">4</span>default, and break inside loops</h2>
+    <div data-example="ex-sw-default"></div>
+    <div data-example="ex-sw-loop"></div>
+
+    <h2 id="can"><span class="secnum">5</span>What switch can do</h2>
+    __CAN__
+
+    <h2 id="cannot"><span class="secnum">6</span>What switch cannot do</h2>
+    <p class="muted">These are the real gcc messages you get for each mistake.</p>
+    __CANNOT__
+
+    <h2 id="traps"><span class="secnum">7</span>Traps</h2>
+    <div data-example="ex-sw-or"></div>
+    <div class="grid2">
+      <div class="callout trap"><div class="callout-title">Missing break</div>The most common switch bug: the next case’s code runs too. If a fall-through is intended, write a <code>// fall through</code> comment so readers (and <code>-Wimplicit-fallthrough</code>) know.</div>
+      <div class="callout trap"><div class="callout-title">break in a loop</div>Inside a switch, <code>break</code> leaves only the switch. To leave a surrounding loop from inside a switch, use a flag, or <code>return</code> from a function.</div>
+      <div class="callout trap"><div class="callout-title">Semicolon after switch( )</div><code>switch (x);</code> switches over an empty statement, and the block below runs as ordinary code.</div>
+      <div class="callout trap"><div class="callout-title">Reading a char</div>When you switch on a character, read it with <code>scanf(" %c", &amp;ch)</code>. Without the space, you get the leftover newline and land in <code>default</code>.</div>
+    </div>
+
+    <h2 id="choose"><span class="secnum">8</span>Which one should I use?</h2>
+    <table class="tbl"><tr><th>situation</th><th>use</th></tr>
+      <tr><td>one variable compared with <code>==</code> against many fixed values (digits, menu choices, operators, letters)</td><td><b>switch</b></td></tr>
+      <tr><td>several values that share an answer</td><td><b>switch</b> with stacked labels</td></tr>
+      <tr><td>ranges (<code>&gt;=</code>, <code>&lt;</code>), floats, strings</td><td><b>if-else</b></td></tr>
+      <tr><td>conditions on <b>different</b> variables (<code>x &gt; 0 &amp;&amp; y &lt; 0</code>)</td><td><b>if-else</b></td></tr>
+      <tr><td>only two outcomes</td><td><b>if-else</b> (or <code>?:</code>)</td></tr>
+    </table>
+
+    <section><h2 id="problems" data-short="Practice problems"><span class="secnum">P</span>Practice problems</h2>
+      <p class="muted">Every problem has <b>try:</b> buttons for other inputs and a Decisions tab. More switch problems: <a href="class-conditions.html#cl-c3">Digit in English</a>, <a href="class-conditions.html#cl-c10">Expression evaluator</a>, <a href="class-conditions.html#cl-c13">Nested menu</a>, <a href="basics.html#switch">Day of the week</a>.</p>
+      <div class="plist" data-group="sw:A" data-prefix="S"></div></section>
+  </main>
+</div>
+<script src="assets/js/cinterp.js?v=__V__"></script>
+<script src="assets/js/site.js?v=__V__"></script>
+<script src="assets/js/viz.js?v=__V__"></script>
+<script src="assets/data/switch.js?v=__V__"></script>
+</body>
+</html>

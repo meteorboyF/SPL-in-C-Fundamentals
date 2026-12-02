@@ -17,6 +17,7 @@
     { href: 'class.html', label: '📘 Class sheets', match: /^class/ },
     { href: 'basics.html', label: '1 · C Basics' },
     { href: 'conditionals.html', label: '1b · Conditionals' },
+    { href: 'switch.html', label: '1c · switch' },
     { href: 'loops.html', label: '2 · Loops' },
     { href: 'sequences.html', label: '2b · Sequences' },
     { href: 'patterns.html', label: '3 · Patterns' },

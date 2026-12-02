@@ -72,6 +72,17 @@ table { border-collapse: collapse; }
 .lead { font-size: 1.06rem; color: var(--muted); max-width: 75ch; }
 .foot { border-top: 1px solid var(--border); color: var(--faint); font-size: .85rem; padding: 24px 20px 40px; text-align: center; }
 
+/* side-by-side comparison (if-else vs switch) */
+.vs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; margin: 8px 0; }
+.vs > div > .codeblock { margin: 0; }
+.vs-h { font: 700 .72rem var(--sans); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 0 0 4px 2px; }
+.vs-h.sw { color: var(--accent); }
+.vs-note { margin: 4px 0 18px; color: var(--muted); font-size: .92rem; }
+@media (max-width: 760px) { .vs { grid-template-columns: minmax(0, 1fr); } }
+
+.tbl td.errcell { width: 38%; }
+.tbl td code.err { white-space: normal; display: block; color: var(--red); background: var(--red-soft); font-size: .8rem; padding: 3px 7px; }
+
 /* class-sheet sub navigation */
 .subnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
 .subnav a { font-size: .84rem; padding: 4px 11px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }

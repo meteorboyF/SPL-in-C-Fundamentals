@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>switch-case — C / C++ Notes</title>
+<meta name="description" content="switch-case in C: syntax, if-else vs switch side by side, fall-through, default, what switch can and cannot do, with traced examples.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f46e5'/><text x='16' y='21' font-size='12' text-anchor='middle' fill='white' font-family='monospace' font-weight='700'>C++</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=17">
+</head>
+<body>
+<div class="wrap layout">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <span class="badge">Step 1 · Conditionals · switch-case</span>
+    <h1>switch-case</h1>
+    <p class="lead"><code>switch</code> picks one of many paths by comparing <b>one integer value</b> against a list of <b>constants</b>. It does the same job as an <code>if … else if</code> chain of <code>==</code> tests, but reads like a table. This page puts the two side by side, shows exactly how a switch runs, and lists what it can and cannot do, with the real compiler errors.</p>
+
+    <h2 id="syntax"><span class="secnum">1</span>Syntax</h2>
+    <div class="vs">
+      <div><pre class="c">
+switch (expression) {        // an integer value, worked out once
+    case CONSTANT_1:
+        statements;
+        break;               // leave the switch
+    case CONSTANT_2:
+    case CONSTANT_3:         // two labels, one body
+        statements;
+        break;
+    default:                 // optional: no case matched
+        statements;
+}</pre></div>
+      <div class="callout"><div class="callout-title">The rules</div><ul>
+        <li>The <b>expression</b> must have an integer type: int, char, long, enum … (not float, not a string).</li>
+        <li>Every <code>case</code> label must be a <b>constant</b> known at compile time, and no two labels can be equal.</li>
+        <li>A case label is a <b>jump target</b>, not a separate block. Once execution lands on it, it keeps going down through the following cases until a <code>break</code> (or <code>return</code>, or the closing <code>}</code>).</li>
+        <li><code>default</code> is optional, can be anywhere, and runs only when no case matches.</li>
+        <li>The braces <code>{ }</code> around the whole body are required. The braces around each case are not (add them if you declare variables).</li>
+      </ul></div>
+    </div>
+
+    <h2 id="how"><span class="secnum">2</span>How a switch runs</h2>
+    <ol>
+      <li>The expression is evaluated <b>once</b>.</li>
+      <li>Execution <b>jumps</b> to the matching <code>case</code> label (or to <code>default</code>, or past the switch if there is neither). The other cases are not tested one by one, unlike an else-if chain.</li>
+      <li>Statements run <b>downwards</b> from there, through any later labels, until a <code>break</code>.</li>
+    </ol>
+    <p>Open the <b>Decisions</b> tab in each example: it shows the single “switch on … → jump to case …” step.</p>
+    <div data-example="ex-sw-basic"></div>
+    <div data-example="ex-sw-fall"></div>
+
+    <h2 id="vs"><span class="secnum">3</span>if-else ⇄ switch, side by side</h2>
+    <p class="muted">The same program written both ways. Left: the if-else chain. Right: the equivalent switch.</p>
+    <h3>1 · A number → a name</h3>
+    <div class="vs">
+      <div><div class="vs-h">if / else</div><pre class="c">if (day == 1)
+    printf("Mon");
+else if (day == 2)
+    printf("Tue");
+else if (day == 3)
+    printf("Wed");
+else
+    printf("Invalid");</pre></div>
+      <div><div class="vs-h sw">switch</div><pre class="c">switch (day) {
+    case 1: printf("Mon"); break;
+    case 2: printf("Tue"); break;
+    case 3: printf("Wed"); break;
+    default: printf("Invalid");
+}</pre></div>
+    </div>
+    <p class="vs-note">Every test is <code>day == constant</code>, which is the ideal case for switch. <code>day</code> is written once, and each <code>case</code> reads like a row of a table.</p>
+    <h3>2 · Several values, one answer</h3>
+    <div class="vs">
+      <div><div class="vs-h">if / else</div><pre class="c">if (ch == 'a' || ch == 'e' ||
+    ch == 'i' || ch == 'o' ||
+    ch == 'u')
+    printf("vowel");
+else
+    printf("consonant");</pre></div>
+      <div><div class="vs-h sw">switch</div><pre class="c">switch (ch) {
+    case 'a': case 'e': case 'i':
+    case 'o': case 'u':
+        printf("vowel"); break;
+    default:
+        printf("consonant");
+}</pre></div>
+    </div>
+    <p class="vs-note">The <code>||</code> chain becomes <b>stacked labels</b>: a case with no body falls through to the next one. Never write <code>case 'a' || 'e':</code> (see the traps below).</p>
+    <h3>3 · A character operator</h3>
+    <div class="vs">
+      <div><div class="vs-h">if / else</div><pre class="c">if (op == '+')
+    r = a + b;
+else if (op == '-')
+    r = a - b;
+else if (op == '*')
+    r = a * b;
+else
+    printf("bad op");</pre></div>
+      <div><div class="vs-h sw">switch</div><pre class="c">switch (op) {
+    case '+': r = a + b; break;
+    case '-': r = a - b; break;
+    case '*': r = a * b; break;
+    default: printf("bad op");
+}</pre></div>
+    </div>
+    <p class="vs-note">A <code>char</code> is an integer, so it can be switched on. The labels are character constants.</p>
+    <h3>4 · Ranges (if is natural, switch needs a trick)</h3>
+    <div class="vs">
+      <div><div class="vs-h">if / else</div><pre class="c">if (marks &gt;= 90)
+    printf("A");
+else if (marks &gt;= 80)
+    printf("B");
+else if (marks &gt;= 70)
+    printf("C");
+else
+    printf("F");</pre></div>
+      <div><div class="vs-h sw">switch</div><pre class="c">switch (marks / 10) {
+    case 10:
+    case 9: printf("A"); break;
+    case 8: printf("B"); break;
+    case 7: printf("C"); break;
+    default: printf("F");
+}</pre></div>
+    </div>
+    <p class="vs-note">switch cannot test <code>&gt;=</code>. It only works here because each range is exactly 10 wide, so <code>marks / 10</code> turns every range into a single integer. For uneven ranges (86–89, 82–85 …) stay with if-else.</p>
+    <h3>5 · Positive, negative or zero (switch on a computed value)</h3>
+    <div class="vs">
+      <div><div class="vs-h">if / else</div><pre class="c">if (x &gt; 0)
+    printf("positive");
+else if (x &lt; 0)
+    printf("negative");
+else
+    printf("zero");</pre></div>
+      <div><div class="vs-h sw">switch</div><pre class="c">switch ((x &gt; 0) - (x &lt; 0)) {
+    case 1:  printf("positive"); break;
+    case -1: printf("negative"); break;
+    case 0:  printf("zero"); break;
+}</pre></div>
+    </div>
+    <p class="vs-note">Comparisons give 1 or 0, so <code>(x &gt; 0) − (x &lt; 0)</code> is 1, −1 or 0 (the “sign” of x). It is clever, but the if version is clearer. Use switch when it makes the code <b>simpler</b>.</p>
+
+    <h2 id="details"><span class="secnum">4</span>default, and break inside loops</h2>
+    <div data-example="ex-sw-default"></div>
+    <div data-example="ex-sw-loop"></div>
+
+    <h2 id="can"><span class="secnum">5</span>What switch can do</h2>
+    <table class="tbl"><tr><th>✔ switch CAN …</th><th>example</th></tr><tr><td>switch on <code>int</code>, <code>char</code>, <code>short</code>, <code>long</code>, <code>long long</code>, <code>unsigned</code>, <code>enum</code></td><td><code>switch (op)</code> with a char</td></tr><tr><td>switch on any <b>integer expression</b></td><td><code>switch (marks / 10)</code>, <code>switch (n % 3)</code>, <code>switch ((m % 12) / 3)</code></td></tr><tr><td>case labels that are <b>constant expressions</b></td><td><code>case 'a' + 1:</code>, <code>case 2 * 5:</code>, <code>case MAX:</code> (with <code>#define MAX 10</code>)</td></tr><tr><td>several labels sharing one body</td><td><code>case 6: case 7: printf("weekend");</code></td></tr><tr><td>deliberate fall-through</td><td>case 10 falls into case 9 in the grade example</td></tr><tr><td>labels in any order, <code>default</code> anywhere (or no default)</td><td><code>default:</code> first, last or missing</td></tr><tr><td>a block with local variables inside a case</td><td><code>case 1: { int y = 5; … break; }</code></td></tr><tr><td>nested switches, and switch inside loops</td><td>the menu example; switch inside for</td></tr><tr><td><code>return</code> instead of <code>break</code> inside a function</td><td>the Roman numeral value() function</td></tr></table>
+
+    <h2 id="cannot"><span class="secnum">6</span>What switch cannot do</h2>
+    <p class="muted">These are the real gcc messages you get for each mistake.</p>
+    <div class="table-scroll"><table class="tbl"><tr><th>✘ switch CANNOT …</th><th>what gcc says</th><th>do this instead</th></tr><tr><td>switch on <code>float</code> / <code>double</code></td><td class="errcell"><code class="err">switch quantity not an integer</code></td><td>if-else, or scale first: <code>switch ((int)(x * 10))</code></td></tr><tr><td>switch on a string (<code>"hi"</code>)</td><td class="errcell"><code class="err">switch quantity not an integer / pointers are not permitted as case values</code></td><td>if-else with <code>strcmp</code>, or switch on the first character</td></tr><tr><td>a variable as a case label (<code>case k:</code>)</td><td class="errcell"><code class="err">case label does not reduce to an integer constant</code></td><td>if-else (<code>if (x == k)</code>)</td></tr><tr><td>the same value twice (<code>case 1: … case 1:</code>)</td><td class="errcell"><code class="err">duplicate case value</code></td><td>merge the two bodies</td></tr><tr><td>a condition as a label (<code>case &gt; 5:</code>)</td><td class="errcell"><code class="err">expected expression before ‘&gt;’ token</code></td><td>if-else, or reduce the range to one integer (marks / 10)</td></tr><tr><td>a range (<code>case 1 ... 5:</code>)</td><td class="errcell"><code class="err">only a GCC extension: “ISO C does not support range expressions in switch statements” (with -pedantic)</code></td><td>stack labels, or if-else</td></tr><tr><td>“or” in a label (<code>case 1 || 2:</code>)</td><td class="errcell"><code class="err">no error at all: it silently means case 1:</code></td><td><code>case 1: case 2:</code></td></tr><tr><td>a declaration right after a label (<code>case 1: int y = 5;</code>)</td><td class="errcell"><code class="err">C: “a label can only be part of a statement and a declaration is not a statement” · C++: “jump to case label”</code></td><td>wrap the case in braces <code>{ }</code></td></tr></table></div>
+
+    <h2 id="traps"><span class="secnum">7</span>Traps</h2>
+    <div data-example="ex-sw-or"></div>
+    <div class="grid2">
+      <div class="callout trap"><div class="callout-title">Missing break</div>The most common switch bug: the next case’s code runs too. If a fall-through is intended, write a <code>// fall through</code> comment so readers (and <code>-Wimplicit-fallthrough</code>) know.</div>
+      <div class="callout trap"><div class="callout-title">break in a loop</div>Inside a switch, <code>break</code> leaves only the switch. To leave a surrounding loop from inside a switch, use a flag, or <code>return</code> from a function.</div>
+      <div class="callout trap"><div class="callout-title">Semicolon after switch( )</div><code>switch (x);</code> switches over an empty statement, and the block below runs as ordinary code.</div>
+      <div class="callout trap"><div class="callout-title">Reading a char</div>When you switch on a character, read it with <code>scanf(" %c", &amp;ch)</code>. Without the space, you get the leftover newline and land in <code>default</code>.</div>
+    </div>
+
+    <h2 id="choose"><span class="secnum">8</span>Which one should I use?</h2>
+    <table class="tbl"><tr><th>situation</th><th>use</th></tr>
+      <tr><td>one variable compared with <code>==</code> against many fixed values (digits, menu choices, operators, letters)</td><td><b>switch</b></td></tr>
+      <tr><td>several values that share an answer</td><td><b>switch</b> with stacked labels</td></tr>
+      <tr><td>ranges (<code>&gt;=</code>, <code>&lt;</code>), floats, strings</td><td><b>if-else</b></td></tr>
+      <tr><td>conditions on <b>different</b> variables (<code>x &gt; 0 &amp;&amp; y &lt; 0</code>)</td><td><b>if-else</b></td></tr>
+      <tr><td>only two outcomes</td><td><b>if-else</b> (or <code>?:</code>)</td></tr>
+    </table>
+
+    <section><h2 id="problems" data-short="Practice problems"><span class="secnum">P</span>Practice problems</h2>
+      <p class="muted">Every problem has <b>try:</b> buttons for other inputs and a Decisions tab. More switch problems: <a href="class-conditions.html#cl-c3">Digit in English</a>, <a href="class-conditions.html#cl-c10">Expression evaluator</a>, <a href="class-conditions.html#cl-c13">Nested menu</a>, <a href="basics.html#switch">Day of the week</a>.</p>
+      <div class="plist" data-group="sw:A" data-prefix="S"></div></section>
+  </main>
+</div>
+<script src="assets/js/cinterp.js?v=17"></script>
+<script src="assets/js/site.js?v=17"></script>
+<script src="assets/js/viz.js?v=17"></script>
+<script src="assets/data/switch.js?v=17"></script>
+</body>
+</html>
